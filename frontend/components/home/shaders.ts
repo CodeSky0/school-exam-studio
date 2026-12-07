@@ -202,7 +202,7 @@ vec3 pageColor(int i, vec2 lp, float hx, bool back) {
   if (back) tex = mix(uPaperColor, tex, 0.12);
   float fibre = fbm(lp * 70.0 + uMisc[i].w * 19.0);
   float cloud = vnoise(lp * 5.0 + uMisc[i].w * 7.0);
-  return vec3(step(0.5, fract(abs(lp.x) / hx * 4.0)), step(0.5, fract(abs(lp.y) / (hx * ASPECT) * 4.0)), 0.0);
+  return tex * (0.95 + 0.07 * fibre + 0.04 * cloud);
 }
 
 vec3 shadeSheet(int i, vec3 p, vec2 lp, vec3 nl, vec3 rd, float t) {

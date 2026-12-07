@@ -245,7 +245,6 @@ export function HomeScene({ reducedMotion }: { reducedMotion: boolean }) {
       // Page textures, drawn once. The hero sheet is drawn at 2x on roomy screens so its print stays crisp.
       const heroScale = window.innerWidth >= 900 && (window.devicePixelRatio || 1) >= 1 ? 2 : 1;
       const pages = createPaperTextures(heroScale);
-      (window as unknown as { __paper?: unknown }).__paper = pages;
       const heroTexture = gl.createTexture();
       const pageTexture = gl.createTexture();
       const penTexture = gl.createTexture();
@@ -261,7 +260,7 @@ export function HomeScene({ reducedMotion }: { reducedMotion: boolean }) {
       gl.bindTexture(gl.TEXTURE_2D, penTexture);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, pages.pen);
       gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
-      const maxAnisotropy = 0;
+      const maxAnisotropy = anisotropy ? Math.min(8, gl.getParameter(anisotropy.MAX_TEXTURE_MAX_ANISOTROPY_EXT)) : 0;
       for (const [target, texture] of [
         [gl.TEXTURE_2D, heroTexture],
         [gl.TEXTURE_2D_ARRAY, pageTexture],
@@ -269,7 +268,7 @@ export function HomeScene({ reducedMotion }: { reducedMotion: boolean }) {
       ] as const) {
         gl.bindTexture(target, texture);
         gl.generateMipmap(target);
-        gl.texParameteri(target, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        gl.texParameteri(target, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
         gl.texParameteri(target, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
         gl.texParameteri(target, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
         gl.texParameteri(target, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
@@ -449,7 +448,7 @@ export function HomeScene({ reducedMotion }: { reducedMotion: boolean }) {
           const c = CLOUD[i];
           const stagger = i * 0.014;
           const wB = smooth(0.35 + stagger, 1.05 + stagger, q);
-          const wC = smooth(1.35 + stagger * 0.6, 2.0 + stagger * 0.6, q);
+          const wC = smooth(1.85 + stagger * 0.6, 2.5 + stagger * 0.6, q);
 
           // A — drifting in the air.
           let ax = c[0];

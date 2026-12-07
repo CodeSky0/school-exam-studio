@@ -48,10 +48,10 @@ function GuestHome({ error, retry }: { error: unknown; retry: () => void }) {
   const q = useTransform(scrollYProgress, [0, 1], [0, 3]);
   const firstOpacity = useTransform(q, [0.3, 0.65], [1, 0]);
   const firstY = useTransform(q, [0.3, 0.65], [0, -48]);
-  const secondOpacity = useTransform(q, [0.75, 1.05, 1.5, 1.8], [0, 1, 1, 0]);
-  const secondY = useTransform(q, [0.75, 1.05, 1.5, 1.8], [40, 0, 0, -40]);
-  const thirdOpacity = useTransform(q, [2.3, 2.75], [0, 1]);
-  const thirdY = useTransform(q, [2.3, 2.75], [40, 0]);
+  const secondOpacity = useTransform(q, [1.25, 1.55, 2.0, 2.2], [0, 1, 1, 0]);
+  const secondY = useTransform(q, [1.25, 1.55, 2.0, 2.2], [24, 0, 0, -24]);
+  const thirdOpacity = useTransform(q, [2.62, 2.9], [0, 1]);
+  const thirdY = useTransform(q, [2.62, 2.9], [32, 0]);
 
   const stageClass = reduced ? "relative flex h-dvh items-center" : "relative h-[150dvh]";
   const pinClass = reduced ? "flex w-full items-center" : "sticky top-0 flex h-dvh w-full items-center";
@@ -97,12 +97,12 @@ function GuestHome({ error, retry }: { error: unknown; retry: () => void }) {
         <section className={stageClass}>
           <motion.div className={pinClass} style={reduced ? undefined : { opacity: firstOpacity, y: firstY }}>
             <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12">
-              <div className="max-w-2xl">
+              <div className="max-w-3xl">
                 <p className="motion-fade flex items-center gap-3 text-caption-10 font-medium uppercase tracking-[0.2em] text-[#b9b2a6]">
                   <span className="size-1.5 rounded-full bg-[#c56473]" aria-hidden="true" />
                   学校专属题库与组卷系统
                 </p>
-                <h1 className="motion-rise mt-7 font-serif text-[clamp(34px,5vw,66px)] font-medium leading-[1.14] tracking-[0.02em] text-[#f7f4ee] [--motion-delay:90ms]">
+                <h1 className="motion-rise mt-7 font-serif text-[clamp(34px,4.7vw,62px)] font-medium leading-[1.14] tracking-[0.02em] text-[#f7f4ee] [--motion-delay:90ms]">
                   从真实题目开始，
                   <br />
                   完成每一份校本试卷。
@@ -144,9 +144,6 @@ function GuestHome({ error, retry }: { error: unknown; retry: () => void }) {
                   登录后，页面仅展示当前账号与所属学校的真实信息。
                 </p>
                 <EntryActions />
-                <p className="mt-9 max-w-md border-t border-[#f6f2ea]/15 pt-5 text-label-12 leading-6 text-[#9c958a]">
-                  学校代码由管理员初始化后获得。系统不会在浏览器中读取或保存 JWT。
-                </p>
               </div>
             </div>
           </motion.div>
